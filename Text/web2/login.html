@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 回放助手</title>
+<link rel="stylesheet" href="login.css">
+</head>
+<body class="light">
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="brand-row">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2.6c1.5 3.2 3.2 4.9 6.4 6.4-3.2 1.5-4.9 3.2-6.4 6.4-1.5-3.2-3.2-4.9-6.4-6.4 3.2-1.5 4.9-3.2 6.4-6.4Z" fill="url(#lg1)"/>
+        <circle cx="17.6" cy="17.4" r="3.1" fill="url(#lg2)"/>
+        <defs>
+          <linearGradient id="lg1" x1="4" y1="2" x2="19" y2="15" gradientUnits="userSpaceOnUse"><stop stop-color="#5B8CFF"/><stop offset="1" stop-color="#2F55E8"/></linearGradient>
+          <linearGradient id="lg2" x1="14" y1="14" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#8FB0FF"/><stop offset="1" stop-color="#4D6BFE"/></linearGradient>
+        </defs>
+      </svg>
+      <span>回放助手</span>
+    </div>
+
+    <h1>登录监控台</h1>
+    <p class="sub">请输入账号密码。默认保持登录 24 小时。</p>
+
+    <form id="loginForm" autocomplete="on">
+      <label class="field">
+        <span>用户名</span>
+        <input id="username" name="username" autocomplete="username" placeholder="用户名" required>
+      </label>
+      <label class="field">
+        <span>密码</span>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="密码" required>
+      </label>
+
+      <label class="remember">
+        <input type="checkbox" id="remember">
+        <span>14 天内无需登录</span>
+      </label>
+
+      <div class="err hidden" id="errBox"></div>
+
+      <button class="submit" id="submitBtn" type="submit">登录</button>
+    </form>
+
+    <p class="hint">账号由管理员在「设置 → 账号」里创建，不支持自行注册。</p>
+  </div>
+  <p class="foot">AI House Camera · 本地监控台</p>
+</div>
+
+<div class="cookie-bar hidden" id="cookieBar" role="dialog" aria-label="本地存储说明">
+  <div class="cookie-text">
+    <b id="cookieTitle">本地存储与 Cookie 说明</b>
+    <p id="cookieBody"></p>
+  </div>
+  <div class="cookie-actions">
+    <button class="ghost-btn" id="cookieReject">拒绝</button>
+    <button class="primary-btn" id="cookieAccept">继续使用</button>
+  </div>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# 麦克风录音 + 本地 AI 实时转写 配置
+# 路径相对于本文件所在目录
+
+audio:
+  sample_rate: 16000          # faster-whisper 要求的采样率
+  channels: 1
+  device: null                 # 麦克风名称关键字，如 "麦克风"；null 表示系统默认
+  device_index: null           # 设备索引，优先于 device
+  block_ms: 100
+  buffer_seconds: 30.0
+
+vad:
+  enabled: true
+  threshold: 0.5
+  min_speech_ms: 200
+  max_speech_s: 15.0            # 连续语音最长 15 秒强制切段，保证及时输出
+  min_silence_ms: 350           # 停顿 0.35 秒即切句，越小输出越实时
+  speech_pad_ms: 200
+
+asr:
+  model: small                 # tiny/base/small/medium/large-v3
+  device: cpu
+  compute_type: int8           # CPU 上 int8 速度最快
+  language: null               # null = 自动检测语言（多语言）
+  lang_detect_threshold: 0.45  # 语言检测置信度阈值
+  lang_detect_segments: 3      # 多段联合检测语言，减少中英互混误判
+  beam_size: 5
+  cpu_threads: 0               # 0 = 自动决定
+  condition_on_previous_text: false
+  initial_prompt: null
+  window_s: 15.0               # 关闭 VAD 时每段转写的时长
+  min_rms: 0.003              # 语音能量下限，低于此值不做转写（防臆测文本）
+  download_root: null          # null = 用 HF_HOME（默认 %LOCALAPPDATA%\video_describer\hf_cache）
+
+events:
+  enabled: true
+  model: MIT/ast-finetuned-audioset-10-10-0.4593
+  top_k: 3
+  threshold: 0.15              # 远场采集置信度偏低，阈值不宜过高
+  min_event_duration_s: 1.0
+  min_rms: 0.0015              # 能量下限（RMS），麦克风灵敏度低时可调小
+  window_s: 10.0               # 连续环境音的识别窗口
+  repeat_suppress_s: 15.0      # 相同标签的重复抑制时间
+  merge_into_speech: true
+  download_root: null
+
+output:
+  path: "sounds_res.txt"       # 结果文件
+  encoding: utf-8
+  timestamp_format: "%Y-%m-%d_%H:%M:%S"
+  include_event_labels: true
+
+duration: null                  # 录制时长（秒），null = 一直录到 Ctrl+C
+silence_timeout: 0.8            # 语音结束后停顿 0.8 秒即提交该段（实时性关键参数）

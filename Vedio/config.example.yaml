@@ -1,0 +1,61 @@
+# 视频介绍生成配置（本地 AI，完全离线）
+
+video:
+  interval: 3.0        # 关键帧抽帧间隔（秒），越小越详细
+  max_frames: 100      # 关键帧数量上限，超出时按时间均匀抽稀
+  frame_width: 640     # 送入描述模型的帧统一缩放到的宽度（等比）
+  diff_threshold: 8.0  # 灰度帧差阈值（0-255），低于视为与上一关键帧同一场景
+
+vision:
+  enabled: true
+  # BLIP：会描述动作（"making a peace sign"），偶尔认错场景；GIT 更保守更准但只说静态
+  # 想换：--vision-model microsoft/git-base（已下载可直接用）
+  model: Salesforce/blip-image-captioning-base
+  detail: true         # 对每个关键帧追加 VQA 问答，介绍更详细（关掉更快）
+  vqa_model: dandelin/vilt-b32-finetuned-vqa   # 小巧、CPU 快，动作类问题答得准
+  questions:           # 细节问题（英文，答案拼成句子后整体翻译）
+    - what is the person doing?
+    - what are the people doing?
+    - how many people are there?
+  max_new_tokens: 30
+  num_beams: 3
+
+translate:
+  enabled: true
+  model: Helsinki-NLP/opus-mt-en-zh
+  num_beams: 4
+  batch_size: 8
+
+speech:
+  enabled: true
+  model: base          # tiny/base/small/medium/large-v3（base 在 CPU 上够快）
+  device: cpu
+  compute_type: int8
+  language: null       # null=自动检测；也可强制 zh/en 等
+  beam_size: 5
+  vad_filter: true
+  condition_on_previous_text: false
+
+output:
+  dir: video_intro     # 输出目录（相对项目根）
+  encoding: utf-8
+clip:
+  enabled: true          # 整段视频识别（X-CLIP 零样本分类）：看整段 clip，不是逐帧
+  model: microsoft/xclip-base-patch32
+  num_frames: 8          # 作为一段 clip 的帧数
+  topk: 3                # 输出前几名
+  labels:                # 候选句子（英文）；模型给每条打分，取最高的几条
+    - a video of a person taking a selfie
+    - a video of a person waving at the camera
+    - a video of a person looking at the camera
+    - a video of a person making a peace sign
+    - a video of a person smiling at the camera
+    - a video of a person talking to the camera
+    - a video of a person sitting
+    - a video of a person standing
+    - a video of a person walking
+    - a video of a person eating or drinking
+    - a video of a person playing with a phone
+    - a video of a person writing or studying
+    - a video of a person dancing
+    - a video of a person clapping

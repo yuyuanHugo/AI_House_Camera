@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Agent · 视频与声音记录问答</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <!-- 侧栏：数据 -->
+  <aside class="side" id="side">
+    <div class="side-head">
+      <div class="logo">Text<span>Agent</span></div>
+      <button class="ghost sm" id="reloadBtn" title="重新读取数据">↻</button>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="side-block videos">
+      <div class="side-title">视频报告 <span class="muted" id="videoCount"></span></div>
+      <div class="video-list" id="videoList"></div>
+    </div>
+
+    <div class="side-block sounds">
+      <div class="side-title">声音记录 <span class="muted" id="soundCount"></span></div>
+      <div class="sound-list" id="soundList"></div>
+    </div>
+
+    <div class="side-foot">
+      <div class="muted tiny" id="modelInfo">未配置模型</div>
+      <button class="ghost sm" id="openSettings">模型设置</button>
+    </div>
+  </aside>
+
+  <!-- 主区：对话 -->
+  <main class="main">
+    <header class="top">
+      <button class="ghost sm only-mobile" id="toggleSide">数据</button>
+      <div class="title">问点什么，它只会根据下面的记录回答</div>
+      <div class="top-actions">
+        <button class="ghost sm" id="clearChat">清空对话</button>
+      </div>
+    </header>
+
+    <section class="chat" id="chat"></section>
+
+    <div class="suggest" id="suggest">
+      <button>视频里那个人在做什么？</button>
+      <button>声音记录里提到过什么项目？</button>
+      <button>第 0 到 5 秒画面里有什么？</button>
+      <button>这些数据覆盖了什么，质量如何？</button>
+    </div>
+
+    <footer class="inputbar">
+      <textarea id="input" rows="1" placeholder="问点关于视频画面 / 声音转写的问题…（Enter 发送，Shift+Enter 换行）"></textarea>
+      <button class="primary" id="send">发送</button>
+    </footer>
+  </main>
+</div>
+
+<!-- 设置抽屉 -->
+<div class="mask hidden" id="settingsMask">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2>模型设置</h2>
+      <button class="link" id="closeSettings">关闭</button>
+    </div>
+
+    <label>预设
+      <select id="preset">
+        <option value="deepseek">DeepSeek</option>
+        <option value="moonshot">Moonshot（Kimi）</option>
+        <option value="openai">OpenAI</option>
+        <option value="zhipu">智谱 GLM</option>
+        <option value="dashscope">通义千问</option>
+        <option value="ollama">本地 Ollama</option>
+        <option value="custom">自定义</option>
+      </select>
+    </label>
+
+    <label>API 地址<input id="base" placeholder="https://api.deepseek.com/v1"></label>
+    <label>API Key<input id="key" type="password" placeholder="sk-..."></label>
+    <label>模型名<input id="model" placeholder="deepseek-chat"></label>
+    <label>温度<input id="temperature" type="number" step="0.1" min="0" max="2" placeholder="0.3"></label>
+    <label>工具调用轮数上限<input id="maxRounds" type="number" min="1" max="12" placeholder="6"></label>
+
+    <div class="hint">
+      密钥只存在本机浏览器里；请求走本地 <code>server.js</code> 转发，不经过任何第三方服务器。
+      推理仍然由你填的这个接口完成（DeepSeek / Kimi / OpenAI / 本地 Ollama 都行）。
+    </div>
+
+    <button class="primary" id="saveSettings">保存</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

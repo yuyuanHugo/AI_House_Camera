@@ -1,0 +1,68 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv.broken/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# ---- Node ----
+node_modules/
+npm-debug.log*
+node.exe
+
+# ---- 运行时数据（含账号/会话/录像/产物，不进库）----
+Text/web2/users.json
+Text/web2/sessions.json
+Text/web2/settings.json
+Text/web2/tasks.json
+Text/web2/media/**/*
+!Text/web2/media/.posters/.gitkeep
+Text/web2/processed/*
+Text/web2/reports/*
+!Text/web2/processed/.gitkeep
+!Text/web2/reports/.gitkeep
+!Text/web2/media/.posters/.gitkeep
+
+# ---- 媒体文件 ----
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.png
+*.jpg
+*.jpeg
+!docs/*.png
+
+# ---- 模型与缓存 ----
+models/
+hf_cache/
+.cache/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# ---- 本地配置（含 API Key）----
+config.yaml
+Text/config.yaml
+Vedio/config.yaml
+Sounds/config.yaml
+
+# ---- 杂项 ----
+*.log
+*.tmp
+*.bak
+*.orig
+.DS_Store
+Thumbs.db
+node.zip
+payload.zip
+AI_House_Camera_Setup.exe

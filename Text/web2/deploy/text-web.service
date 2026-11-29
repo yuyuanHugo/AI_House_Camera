@@ -1,0 +1,25 @@
+[Unit]
+Description=Text Web - AI House Camera 监控台 (Node)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 用普通用户跑，别用 root（把 dell 换成实际用户名）
+User=dell
+Group=dell
+# 改成实际路径（整包放到哪就指到哪）
+WorkingDirectory=/media/dell/Data21/AI_House_Camera/Text/web2
+ExecStart=/usr/bin/node server.js
+Environment=TA_PORT=8793
+Environment=TA_HOST=0.0.0.0
+# 需要时再打开下面两行，强制指定视频 AI / GPU 机器
+# Environment=VIDEO_AI_URL=http://127.0.0.1:8791
+# Environment=GPU_LOCAL=1
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

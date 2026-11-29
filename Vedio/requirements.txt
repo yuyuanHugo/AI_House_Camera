@@ -1,0 +1,9 @@
+av>=11
+faster-whisper>=1.1.0
+transformers>=4.49,<5   # Qwen2.5-VL 需要 4.49+；5.x 要求 torch>=2.6
+huggingface_hub<1.0,>=0.23.0
+sentencepiece>=0.1.99
+sacremoses>=0.0.53
+PyYAML>=6.0
+accelerate>=0.30        # Qwen2.5-VL 用 device_map 需要
+# bitsandbytes>=0.43      # 显存不够时用 4bit（--vlm-4bit）

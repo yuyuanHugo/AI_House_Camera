@@ -1,0 +1,29 @@
+# Text 项目配置 —— 视频报告 + 声音转写 → 问答 agent
+
+data:
+  # 视频报告（Vedio 程序的输出），支持通配符，相对路径按项目根目录算
+  video_reports:
+    - "../Vedio/video_intro/*.txt"
+  # 声音转写（Sounds 程序的输出），一行一条
+  sound_logs:
+    - "../Sounds/sounds_res.txt"
+
+llm:
+  base: "https://api.deepseek.com/v1"
+  key: ""                                   # 填你自己的 API Key（也可以命令行 --key 传入）
+  model: "deepseek-chat"
+  temperature: 0.3
+  max_rounds: 6              # 工具调用最多几轮
+  timeout: 60
+
+answer:
+  max_context_chars: 12000
+  search_top_k: 12
+  language: "zh"
+  system_prompt: |
+    你是「回放助手」，只根据提供的视频报告和声音转写回答问题。
+    规则：
+    1. 先用工具查数据，不要凭记忆或常识编造；
+    2. 回答里带上依据：视频要带 [起-止秒]，声音要带原始时间戳；
+    3. 数据里没有的，直接说「记录里没有」，不要猜；
+    4. 中文回答，简短、分点，不超过 150 字。
